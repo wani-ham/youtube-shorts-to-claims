@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vigie-claims"
+dynamic = ["version"]
+description = "Extract checkable claims from video-to-context records, for Vigie's fact-checking pipeline."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.14,<3",
+    "rapidfuzz>=3.14,<4",
+    "anthropic>=2.12,<3",
+    "openai>=3.57,<4",
+    "python-dotenv>=1.2,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[project.scripts]
+vigie-claims = "vigie_claims.cli:main"
+
+[tool.hatch.version]
+path = "vigie_claims/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vigie_claims"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

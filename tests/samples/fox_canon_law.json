@@ -1,0 +1,344 @@
+{
+  "media_id": "sha256:0c7866bf3789c9b6d2c6ca3b607a6e98d2c866ab389f36b9cfade7913b702986",
+  "source": {
+    "url": "https://www.youtube.com/shorts/F3Ap9I1BWPY",
+    "platform": "youtube",
+    "uploader": "Fox News",
+    "post_caption": "Abdul El-Sayed tried to equate Canon Law with Sharia Law during an appearance on 'Jesse Watters Primetime.' #foxnews #news #us #fox\n\nDon’t just watch Fox News—be part of it. Become a Fox News Patriot today. https://youtube.com/foxnews/join\n\nSubscribe to Fox News: https://bit.ly/2vBUvAS\nWatch more Fox News Video: http://video.foxnews.com\nWatch Fox News Channel Live: http://www.foxnewsgo.com/\nDownload the Fox News app: https://foxnews.onelink.me/xLDS/cd5yhg3o\n\nFOX News Channel (FNC) is a 24-hour all-encompassing news service delivering breaking news as well as political and business news. The number one network in cable, FNC has been the most-watched television news channel for 18 consecutive years. According to a 2020 Brand Keys Consumer Loyalty Engagement Index report, FOX News is the top brand in the country for morning and evening news coverage. A 2019 Suffolk University poll named FOX News as the most trusted source for television news or commentary, while a 2019 Brand Keys Emotion Engagement Analysis survey found that FOX News was the most trusted cable news brand. A 2017 Gallup/Knight Foundation survey also found that among Americans who could name an objective news source, FOX News was the top-cited outlet. Owned by FOX Corporation, FNC is available in nearly 90 million homes and dominates the cable news landscape, routinely notching the top ten programs in the genre.\n\nWatch full episodes of your favorite shows\nThe Five: https://www.foxnews.com/video/shows/the-five\nSpecial Report with Bret Baier: https://www.foxnews.com/video/shows/special-report\nJesse Watters Primetime: https://www.foxnews.com/video/shows/jesse-watters-primetime\nHannity: https://www.foxnews.com/video/shows/hannity\nThe Ingraham Angle: https://www.foxnews.com/video/shows/ingraham-angle\nGutfeld!: https://www.foxnews.com/video/shows/gutfeld\nFox News @ Night: https://www.foxnews.com/video/shows/fox-news-night\n\nFollow Fox News on Facebook: https://www.facebook.com/FoxNews/\nFollow Fox News on X: https://x.com/foxnews\nFollow Fox News on Instagram: https://www.instagram.com/foxnews/",
+    "upload_date": "20260825",
+    "fetched_at": "2026-11-22T15:29:41Z",
+    "ad_id": null,
+    "sponsor": null,
+    "is_short": true
+  },
+  "media": {
+    "path": "store/0c7866bf3789c9b6d2c6ca3b607a6e98d2c866ab389f36b9cfade7913b702986/video.mp4",
+    "duration_s": 16.718,
+    "width": 480,
+    "height": 854,
+    "has_audio": true
+  },
+  "transcript": {
+    "language": "en",
+    "language_probability": 1.0,
+    "model": "faster-whisper large-v3-turbo",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 6.04,
+        "text": "Al-Sayed also tried to equate canon law from the Catholic Church with Sharia law in Islam."
+      },
+      {
+        "start": 7.84,
+        "end": 13.16,
+        "text": "Canon law is the name for Christian law. Nobody is trying to push Sharia law on anyone else,"
+      },
+      {
+        "start": 13.26,
+        "end": 16.58,
+        "text": "just like I hope nobody is trying to push canon law on anybody else."
+      }
+    ],
+    "removed_segments": []
+  },
+  "on_screen_text": [
+    {
+      "start": 0.0,
+      "end": 2.0,
+      "text": "EL-SAYED STUNS WITH SHARIA LAW COMPARISON",
+      "confidence": null,
+      "frame": "frames/0000.jpg",
+      "kind": "headline"
+    },
+    {
+      "start": 0.0,
+      "end": 16.0,
+      "text": "FOX NEWS",
+      "confidence": null,
+      "frame": "frames/0000.jpg",
+      "kind": "logo"
+    },
+    {
+      "start": 3.0,
+      "end": 3.0,
+      "text": "THE CATHOLIC",
+      "confidence": null,
+      "frame": "frames/0003.jpg",
+      "kind": "caption"
+    },
+    {
+      "start": 4.0,
+      "end": 4.0,
+      "text": "CHURCH WITH",
+      "confidence": null,
+      "frame": "frames/0004.jpg",
+      "kind": "caption"
+    },
+    {
+      "start": 5.0,
+      "end": 5.0,
+      "text": "SHARIA LAW IN",
+      "confidence": null,
+      "frame": "frames/0005.jpg",
+      "kind": "caption"
+    },
+    {
+      "start": 8.175,
+      "end": 8.175,
+      "text": "CANON LAW IS SO",
+      "confidence": null,
+      "frame": "frames/0008.jpg",
+      "kind": "caption"
+    },
+    {
+      "start": 9.0,
+      "end": 9.0,
+      "text": "CANON LAW IS THE",
+      "confidence": null,
+      "frame": "frames/0009.jpg",
+      "kind": "caption"
+    },
+    {
+      "start": 10.0,
+      "end": 10.0,
+      "text": "NAME FOR",
+      "confidence": null,
+      "frame": "frames/0010.jpg",
+      "kind": "caption"
+    },
+    {
+      "start": 10.878,
+      "end": 10.878,
+      "text": "NOBODY IS TRYING",
+      "confidence": null,
+      "frame": "frames/0011.jpg",
+      "kind": "caption"
+    },
+    {
+      "start": 12.0,
+      "end": 12.0,
+      "text": "PUSH SHARIA LAW",
+      "confidence": null,
+      "frame": "frames/0012.jpg",
+      "kind": "caption"
+    },
+    {
+      "start": 13.0,
+      "end": 13.0,
+      "text": "ANYONE ELSE",
+      "confidence": null,
+      "frame": "frames/0013.jpg",
+      "kind": "caption"
+    },
+    {
+      "start": 14.0,
+      "end": 14.0,
+      "text": "I HOPE NOBODY IS",
+      "confidence": null,
+      "frame": "frames/0014.jpg",
+      "kind": "caption"
+    },
+    {
+      "start": 15.0,
+      "end": 15.0,
+      "text": "TRYING TO PUSH",
+      "confidence": null,
+      "frame": "frames/0015.jpg",
+      "kind": "caption"
+    },
+    {
+      "start": 16.0,
+      "end": 16.0,
+      "text": "LAW ON ANYBODY",
+      "confidence": null,
+      "frame": "frames/0016.jpg",
+      "kind": "caption"
+    }
+  ],
+  "visual_descriptions": [
+    {
+      "start": 0.0,
+      "end": 4.0,
+      "text": "A man with short dark hair and a beard speaks close to a microphone against a blurred blue and teal background.",
+      "frame": "frames/0002.jpg"
+    },
+    {
+      "start": 5.0,
+      "end": 6.0,
+      "text": "An outdoor close-up shows a man in a white open-collared shirt speaking near a microphone against a clear blue sky.",
+      "frame": "frames/0006.jpg"
+    },
+    {
+      "start": 6.94,
+      "end": 6.94,
+      "text": "A man in a dark suit, white shirt, and light blue tie sits in a studio with a blurred city-lit backdrop.",
+      "frame": "frames/0007.jpg"
+    },
+    {
+      "start": 8.175,
+      "end": 16.0,
+      "text": "A heavily blurred, streaked frame in muted dark tones forms a brief transition.",
+      "frame": "frames/0008.jpg"
+    }
+  ],
+  "visual_model": "claude-haiku-5-5",
+  "visual_context": {
+    "footage_type": "mixed",
+    "basis": "Outdoor event close-ups and studio interview framing appear alongside a broadcast-style logo and on-screen graphics.",
+    "summary": "The video alternates close-up shots of a man speaking at an outdoor event with a studio interview of a man in a suit. A persistent news-style logo appears throughout, and a blurred frame separates two segments.",
+    "source_footage": "multiple",
+    "settings": [
+      {
+        "description": "Close-up of a man with short dark hair and a beard speaking at a microphone in front of a blurred blue and teal background, wearing a dark top.",
+        "ranges": [
+          {
+            "start": 0.0,
+            "end": 4.0
+          }
+        ]
+      },
+      {
+        "description": "Outdoor close-up of a man in a white open-collared shirt speaking near a microphone against a bright blue sky.",
+        "ranges": [
+          {
+            "start": 5.0,
+            "end": 6.0
+          }
+        ]
+      },
+      {
+        "description": "Studio interview set with a man in a dark suit, white shirt, and light blue tie in front of a blurred city-lit backdrop.",
+        "ranges": [
+          {
+            "start": 6.94,
+            "end": 6.94
+          },
+          {
+            "start": 9.0,
+            "end": 16.0
+          }
+        ]
+      },
+      {
+        "description": "Heavily blurred, streaked frame in muted dark tones, used as a brief transition.",
+        "ranges": [
+          {
+            "start": 8.175,
+            "end": 8.175
+          }
+        ]
+      }
+    ],
+    "editing_techniques": [
+      "hard_cuts",
+      "motion_blur_transitions",
+      "burned_in_captions"
+    ],
+    "editing_notes": "Hard cuts separate the outdoor and studio segments, with one motion-blurred frame between them."
+  },
+  "on_screen_source": "claude-haiku-5-5",
+  "keyframes": [
+    {
+      "time": 0.0,
+      "path": "frames/0000.jpg",
+      "phash": "d5ee3aa52a942539"
+    },
+    {
+      "time": 1.0,
+      "path": "frames/0001.jpg",
+      "phash": "d5ee3aa52a94253a"
+    },
+    {
+      "time": 2.0,
+      "path": "frames/0002.jpg",
+      "phash": "d4ee3aad2a95213a"
+    },
+    {
+      "time": 3.0,
+      "path": "frames/0003.jpg",
+      "phash": "d6ea32ac68b56938"
+    },
+    {
+      "time": 4.0,
+      "path": "frames/0004.jpg",
+      "phash": "d6ea33ae28b56930"
+    },
+    {
+      "time": 5.0,
+      "path": "frames/0005.jpg",
+      "phash": "ab95ed7805a73270"
+    },
+    {
+      "time": 6.0,
+      "path": "frames/0006.jpg",
+      "phash": "aa95ec7807a53770"
+    },
+    {
+      "time": 6.94,
+      "path": "frames/0007.jpg",
+      "phash": "d23c8b60a9c3799e"
+    },
+    {
+      "time": 8.175,
+      "path": "frames/0008.jpg",
+      "phash": "d63496172ccb6969"
+    },
+    {
+      "time": 9.0,
+      "path": "frames/0009.jpg",
+      "phash": "9e691a35b0c64dcb"
+    },
+    {
+      "time": 10.0,
+      "path": "frames/0010.jpg",
+      "phash": "9e691234b8d64dcb"
+    },
+    {
+      "time": 10.878,
+      "path": "frames/0011.jpg",
+      "phash": "9669962539c66dca"
+    },
+    {
+      "time": 12.0,
+      "path": "frames/0012.jpg",
+      "phash": "9e69962531c66dca"
+    },
+    {
+      "time": 13.0,
+      "path": "frames/0013.jpg",
+      "phash": "9e69962531966dca"
+    },
+    {
+      "time": 14.0,
+      "path": "frames/0014.jpg",
+      "phash": "966996258a95799e"
+    },
+    {
+      "time": 15.0,
+      "path": "frames/0015.jpg",
+      "phash": "9e69926529c77998"
+    },
+    {
+      "time": 16.0,
+      "path": "frames/0016.jpg",
+      "phash": "9e691625999669cb"
+    }
+  ],
+  "llm_document": "SOURCE: youtube short, uploader \"Fox News\", posted 2026-08-25\nPOST CAPTION: \"Abdul El-Sayed tried to equate Canon Law with Sharia Law during an appearance on 'Jesse Watters Primetime.' #foxnews #news #us #fox Don’t just watch Fox News—be part of it. Become a Fox News Patriot today. https://youtube.com/foxnews/join Subscribe to Fox News: https://bit.ly/2vBUvAS Watch more Fox News Video: http://video.foxnews.com Watch Fox News Channel Live: http://www.foxnewsgo.com/ Download the Fox News app: https://foxnews.onelink.me/xLDS/cd5yhg3o FOX News Channel (FNC) is a 24-hour all-encompassing news service delivering breaking news as well as political and business news. The number one network in cable, FNC has been the most-watched television news channel for 18 consecutive years. According to a 2020 Brand Keys Consumer Loyalty Engagement Index report, FOX News is the top brand in the country for morning and evening news coverage. A 2019 Suffolk University poll named FOX News as the most trusted source for television news or commentary, while a 2019 Brand Keys Emotion Engagement Analysis survey found that FOX News was the most trusted cable news brand. A 2017 Gallup/Knight Foundation survey also found that among Americans who could name an objective news source, FOX News was the top-cited outlet. Owned by FOX Corporation, FNC is available in nearly 90 million homes and dominates the cable news landscape, routinely notching the top ten programs in the genre. Watch full episodes of your favorite shows The Five: https://www.foxnews.com/video/shows/the-five Special Report with Bret Baier: https://www.foxnews.com/video/shows/special-report Jesse Watters Primetime: https://www.foxnews.com/video/shows/jesse-watters-primetime Hannity: https://www.foxnews.com/video/shows/hannity The Ingraham Angle: https://www.foxnews.com/video/shows/ingraham-angle Gutfeld!: https://www.foxnews.com/video/shows/gutfeld Fox News @ Night: https://www.foxnews.com/video/shows/fox-news-night Follow Fox News on Facebook: https://www.facebook.com/FoxNews/ Follow Fox News on X: https://x.com/foxnews Follow Fox News on Instagram: https://www.instagram.com/foxnews/\"\nVISUAL CONTEXT (model judgement): mixed. Outdoor event close-ups and studio interview framing appear alongside a broadcast-style logo and on-screen graphics.\nVISUAL SUMMARY (model judgement): The video alternates close-up shots of a man speaking at an outdoor event with a studio interview of a man in a suit. A persistent news-style logo appears throughout, and a blurred frame separates two segments.\n\n[AUDIO 00:00–00:06] Al-Sayed also tried to equate canon law from the Catholic Church with Sharia law in Islam.\n[ON-SCREEN:HEADLINE 00:00–00:02] EL-SAYED STUNS WITH SHARIA LAW COMPARISON\n[ON-SCREEN:LOGO 00:00–00:16] FOX NEWS\n[VISUAL 00:00–00:04] A man with short dark hair and a beard speaks close to a microphone against a blurred blue and teal background.\n[ON-SCREEN 00:03–00:03] THE CATHOLIC\n[ON-SCREEN 00:04–00:04] CHURCH WITH\n[ON-SCREEN 00:05–00:05] SHARIA LAW IN\n[VISUAL 00:05–00:06] An outdoor close-up shows a man in a white open-collared shirt speaking near a microphone against a clear blue sky.\n[VISUAL 00:06–00:06] A man in a dark suit, white shirt, and light blue tie sits in a studio with a blurred city-lit backdrop.\n[AUDIO 00:07–00:13] Canon law is the name for Christian law. Nobody is trying to push Sharia law on anyone else,\n[ON-SCREEN 00:08–00:08] CANON LAW IS SO\n[VISUAL 00:08–00:16] A heavily blurred, streaked frame in muted dark tones forms a brief transition.\n[ON-SCREEN 00:09–00:09] CANON LAW IS THE\n[ON-SCREEN 00:10–00:10] NAME FOR\n[ON-SCREEN 00:10–00:10] NOBODY IS TRYING\n[ON-SCREEN 00:12–00:12] PUSH SHARIA LAW\n[ON-SCREEN 00:13–00:13] ANYONE ELSE\n[AUDIO 00:13–00:16] just like I hope nobody is trying to push canon law on anybody else.\n[ON-SCREEN 00:14–00:14] I HOPE NOBODY IS\n[ON-SCREEN 00:15–00:15] TRYING TO PUSH\n[ON-SCREEN 00:16–00:16] LAW ON ANYBODY\n",
+  "pipeline": {
+    "version": "0.3.0",
+    "status": "complete",
+    "stages": {
+      "fetch": "ok",
+      "probe": "ok",
+      "audio": "ok",
+      "transcribe": "ok",
+      "frames": "ok",
+      "ocr": "skipped",
+      "vision": "ok",
+      "merge": "ok"
+    }
+  },
+  "flags": [],
+  "errors": []
+}
