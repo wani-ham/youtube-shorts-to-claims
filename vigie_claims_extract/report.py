@@ -27,15 +27,18 @@ def _claim(claim: Claim) -> list[str]:
     kind = "explicit" if claim.explicit else "implicit"
     where = ", ".join(part for part in (claim.source, _span(claim)) if part)
     lines = [f"### {claim.claim_id}. {_one_line(claim.text_en)}", ""]
-    if claim.text.strip() != claim.text_en.strip():
+    in_english = (claim.language or "").casefold().startswith("en")
+    if claim.text.strip() != claim.text_en.strip() and not in_english:
         lines.append(f"- **Original ({claim.language or 'source'}):** {_one_line(claim.text)}")
     if claim.quote:
         lines.append(f"- **Quote:** “{_one_line(claim.quote)}”")
     lines.append(f"- **Type:** `{claim.claim_type}`, {kind}"
                  + ("" if claim.checkable else ", not checkable"))
     lines.append(f"- **Claimant:** {claim.claimant}")
+    if claim.unit_ids:
+        where += f" (units {', '.join(claim.unit_ids)})"
     if where:
-        lines.append(f"- **Where:** {where} (units {', '.join(claim.unit_ids)})")
+        lines.append(f"- **Where:** {where}")
     if claim.entities:
         lines.append("- **Entities:** " + ", ".join(f"{e.name} ({e.type})" for e in claim.entities))
     if claim.notes:
