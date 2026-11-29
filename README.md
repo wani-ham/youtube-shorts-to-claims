@@ -1,4 +1,4 @@
-# vigie-claims
+# vigie-claims: Extract Claims from Youtube Shorts
 
 Extract checkable claims from a [video-to-context](https://github.com/wani-ham/youtube-shorts-to-text-context) record (`record.json` or `record.md`). Part of Vigie's fact-checking pipeline: this step finds claims; it never decides whether they are true.
 
@@ -72,7 +72,7 @@ A readable `claim_list.md` is written next to it, with each claim, its quote, ty
 
 ## Model
 
-Default `claude-opus-5-5` through the Anthropic SDK, with structured outputs and the server-side refusal fallback enabled. Set `CLAIMS_BASE_URL` and `CLAIMS_MODEL` (and `CLAIMS_API_KEY` if needed) for any OpenAI-compatible server: Gemini, OpenAI, Mistral, OpenRouter, or Ollama on your own machine. `.env.example` has a preset for each. `CLAIMS_TIMEOUT_S` (default 180) sets how long to wait for each call, and `CLAIMS_REASONING_EFFORT` is passed through to OpenAI-compatible servers; slow local models usually need both.
+Default `claude-haiku-5-5` through the Anthropic SDK, with structured outputs and the server-side refusal fallback enabled. Set `CLAIMS_BASE_URL` and `CLAIMS_MODEL` (and `CLAIMS_API_KEY` if needed) for any OpenAI-compatible server: Gemini, OpenAI, Mistral, OpenRouter, or Ollama on your own machine. `.env.example` has a preset for each. `CLAIMS_TIMEOUT_S` (default 180) sets how long to wait for each call, and `CLAIMS_REASONING_EFFORT` is passed through to OpenAI-compatible servers; slow local models usually need both.
 
 ## Development
 
