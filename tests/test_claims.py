@@ -219,3 +219,49 @@ def test_max_claims_limit():
     result = extract(load_record(JSON), FakeLLM(fake_answers()), max_claims=1)
     assert len(result.claims) == 1
     assert any("over the limit" in r.reason for r in result.rejected)
+
+
+# --- duplicates and claimants ----------------------------------------------------
+
+def _claim(text_en, *names, unit="a1", quote="q"):
+    from vigie_claims.models import Claim
+    return Claim(claim_id="", text=text_en, text_en=text_en, quote=quote, unit_ids=[unit],
+                 source="audio", claim_type="statement_attribution", claimant="speaker",
+                 entities=[Entity(name=n, type="person") for n in names])
+
+
+def test_similar_claims_about_different_people_are_not_merged():
+    from vigie_claims.validate import merge_duplicates
+    rogers = _claim("Mike Rogers wants a billionaire to make a second billion.", "Mike Rogers",
+                    quote="That's what Mike Rogers wants.")
+    trump = _claim("Donald Trump wants a billionaire to make a second billion.", "Donald Trump",
+                   unit="a2", quote="That's what Donald Trump wants.")
+    kept = merge_duplicates([rogers, trump])
+    assert [c.quote for c in kept] == ["That's what Mike Rogers wants.",
+                                       "That's what Donald Trump wants."]
+    assert "Mike Rogers" in kept[0].text_en and "Donald Trump" in kept[1].text_en
+
+
+def test_similar_claims_with_different_numbers_are_not_merged():
+    from vigie_claims.validate import merge_duplicates
+    kept = merge_duplicates([_claim("Coffee cuts heart disease risk by 50%."),
+                             _claim("Coffee cuts heart disease risk by 30%.", unit="a2")])
+    assert len(kept) == 2
+
+
+def test_more_specific_wording_of_the_same_claim_is_still_merged():
+    from vigie_claims.validate import merge_duplicates
+    kept = merge_duplicates([_claim("A study proved coffee halves heart disease risk."),
+                             _claim("A Harvard study proved coffee halves heart disease risk.",
+                                    "Harvard", unit="p1")])
+    assert len(kept) == 1 and kept[0].unit_ids == ["a1", "p1"]
+
+
+def test_headline_claimant_is_the_publisher():
+    record, units, _ = units_of(JSON)
+    headline = next(u for u in units if u.source == "on_screen:headline")
+    draft = DraftClaim(unit_ids=[headline.unit_id], text="t", text_en="El-Sayed compared laws.",
+                       quote=headline.text[:20], claim_type="event", claimant="The Democrats")
+    claims, _ = check_explicit([draft], units, record.header, [])
+    assert claims[0].claimant == record.header.uploader
+    assert "model said" in claims[0].notes

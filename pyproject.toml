@@ -5,9 +5,27 @@ build-backend = "hatchling.build"
 [project]
 name = "vigie-claims"
 dynamic = ["version"]
-description = "Extract checkable claims from video-to-context records, for Vigie's fact-checking pipeline."
+description = "Extract checkable claims from short videos and video-to-context records, for fact-checking."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.15"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Taewan Ham" }]
+keywords = ["fact-checking", "claim-extraction", "claims", "youtube-shorts", "video-to-text", "llm", "misinformation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
 dependencies = [
     "pydantic>=2.14,<3",
     "rapidfuzz>=3.14,<4",
@@ -18,15 +36,25 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=9,<10"]
+# Lets the CLI take a YouTube link. Large: brings in Whisper and the video tools.
+video = ["video-to-context>=0.5.1,<0.6"]
 
 [project.scripts]
 vigie-claims = "vigie_claims.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/wani-ham/youtube-shorts-to-claims"
+Repository = "https://github.com/wani-ham/youtube-shorts-to-claims"
+Issues = "https://github.com/wani-ham/youtube-shorts-to-claims/issues"
 
 [tool.hatch.version]
 path = "vigie_claims/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["vigie_claims"]
+
+[tool.hatch.build.targets.sdist]
+include = ["vigie_claims", "tests/*.py", "tests/samples", "README.md", "LICENSE", "NOTICE", ".env.example"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

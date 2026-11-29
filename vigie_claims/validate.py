@@ -74,6 +74,22 @@ def _span(units: list[Unit]) -> tuple[float | None, float | None]:
     return (min(starts) if starts else None, max(ends) if ends else None)
 
 
+# Text the video's maker writes, so its claimant is the uploader or sponsor whatever the
+# model says. Other on-screen text can be a quote card naming someone else.
+PUBLISHER_SOURCES = {"on_screen:headline", "post_caption"}
+
+
+def _claimant(draft: DraftClaim, unit: Unit, header: RecordHeader) -> tuple[str, str | None]:
+    """The claimant, and a note when the model's choice was replaced."""
+    given = draft.claimant.strip() or "unknown"
+    if unit.source not in PUBLISHER_SOURCES:
+        return given, None
+    publisher = header.sponsor or header.uploader or "the uploader"
+    if normalise(given) == normalise(publisher):
+        return publisher, None
+    return publisher, f'claimant set to the publisher of the {unit.source} (model said "{given}")'
+
+
 def check_explicit(
     drafts: list[DraftClaim], units: list[Unit], header: RecordHeader, branding: list[str]
 ) -> tuple[list[Claim], list[RejectedClaim]]:
@@ -103,13 +119,15 @@ def check_explicit(
         warnings = [] if exact else ["quote matched approximately"]
         warnings += entity_warnings(draft.entities, known)
         start, end = _span([by_id[i] for i in ids])
+        claimant, claimant_note = _claimant(draft, unit, header)
+        notes = "; ".join(x for x in [draft.notes, claimant_note] if x) or None
         claims.append(Claim(
             claim_id="", text=draft.text or draft.text_en, text_en=draft.text_en,
             language=draft.language or header.spoken_language, quote=draft.quote,
             unit_ids=ids, source=unit.source, start=start, end=end, explicit=True,
             claim_type=draft.claim_type, entities=draft.entities,
-            claimant=draft.claimant or "unknown", checkable=draft.checkable,
-            notes=draft.notes, warnings=warnings,
+            claimant=claimant, checkable=draft.checkable,
+            notes=notes, warnings=warnings,
         ))
     return claims, rejected
 
@@ -167,16 +185,35 @@ def score(claim: Claim) -> int:
     return value
 
 
+def _names_someone_else(a: Claim, b: Claim) -> bool:
+    """True if a names an entity that b's claim does not mention."""
+    other = normalise(b.text_en + " " + " ".join(e.name for e in b.entities))
+    return any(
+        fuzz.partial_ratio(normalise(e.name), other) < ENTITY_RATIO for e in a.entities if e.name
+    )
+
+
+def _numbers(text: str) -> set[str]:
+    return set(re.findall(r"\d+(?:[.,]\d+)?", text))
+
+
+def is_duplicate(a: Claim, b: Claim) -> bool:
+    """Same claim stated twice. Similar sentences about different people or numbers are not."""
+    if fuzz.token_set_ratio(normalise(a.text_en), normalise(b.text_en)) < DUPLICATE_RATIO:
+        return False
+    if _names_someone_else(a, b) and _names_someone_else(b, a):
+        return False  # "X wants it" and "Y wants it"
+    numbers_a, numbers_b = _numbers(a.text_en), _numbers(b.text_en)
+    if numbers_a and numbers_b and numbers_a != numbers_b:
+        return False  # "cut by 50%" and "cut by 30%"
+    return True
+
+
 def merge_duplicates(claims: list[Claim]) -> list[Claim]:
     """Merge claims that say the same thing, keeping every source they came from."""
     kept: list[Claim] = []
     for claim in claims:
-        match = next(
-            (k for k in kept
-             if fuzz.token_set_ratio(normalise(k.text_en), normalise(claim.text_en))
-             >= DUPLICATE_RATIO),
-            None,
-        )
+        match = next((k for k in kept if is_duplicate(k, claim)), None)
         if match is None:
             kept.append(claim)
             continue

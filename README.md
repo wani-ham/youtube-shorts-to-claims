@@ -2,12 +2,54 @@
 
 Extract checkable claims from a [video-to-context](https://github.com/wani-ham/youtube-shorts-to-text-context) record (`record.json` or `record.md`). Part of Vigie's fact-checking pipeline: this step finds claims; it never decides whether they are true.
 
+## Install
+
+You need Python 3.12–3.14. [uv](https://docs.astral.sh/uv/) is the easiest way:
+
 ```bash
-uv venv && uv pip install -e ".[dev]"
-cp .env.example .env            # set ANTHROPIC_API_KEY, or an OpenAI-compatible server
-python -m vigie_claims.cli store/<media_id>/record.json      # writes claims.json next to it
-python -m vigie_claims.cli record.md --units-only            # segmentation only, no LLM call
+uv tool install --python 3.12 vigie-claims            # claims from record files
+uv tool install --python 3.12 "vigie-claims[video]"   # also from YouTube links (needs ffmpeg)
 ```
+
+Or with pip, inside a Python 3.12+ environment:
+
+```bash
+pip install vigie-claims
+pip install "vigie-claims[video]"
+```
+
+The `video` extra brings in [video-to-context](https://github.com/wani-ham/youtube-shorts-to-text-context), which needs **ffmpeg** (`brew install ffmpeg` on macOS) and about 5 GB of disk for Whisper and the video tools.
+
+## Choose a model
+
+Download the settings template and pick one option in it: Claude, Gemini, OpenAI, Mistral, OpenRouter, or Ollama on your own machine.
+
+```bash
+mkdir -p ~/.vigie-claims
+curl -o ~/.vigie-claims/.env https://raw.githubusercontent.com/wani-ham/youtube-shorts-to-claims/main/.env.example
+```
+
+Settings are read from `./.env` first, then `~/.vigie-claims/.env`. Real environment variables always win.
+
+## Usage
+
+```bash
+# A YouTube video or Short (with the video extra)
+vigie-claims "https://www.youtube.com/shorts/VIDEO_ID"
+
+# A record you already have from video-to-context
+vigie-claims store/<media_id>/record.json
+
+# Segmentation only, no model call
+vigie-claims record.md --units-only
+
+# Keep records somewhere else, or process a link again
+vigie-claims "https://youtu.be/VIDEO_ID" --store records --force
+```
+
+From a link, the video record is saved in `store/<media_id>/` and reused next time. `claims.json` and `claim_list.md` are written next to the record. Vision settings (`VISION_*`) for the video step are read from `./.env` or `~/.video-to-context/.env`, as in video-to-context itself. Model settings are checked before any download starts.
+
+The command exits with `0` when every step succeeded, `1` when a model step failed but a partial result was written, and `2` for bad settings or input.
 
 ## How it works
 
@@ -26,14 +68,20 @@ A failed LLM step is recorded in `errors` and the rest of the result is kept.
 
 `units` (what can be quoted), `dropped_text` (what was set aside and why), `unit_labels`, `claims`, `rejected` (with reasons) and `errors`. Each claim has `text`, `text_en`, `quote`, `unit_ids`, `source`, `start`/`end`, `explicit`, `claim_type`, `entities`, `claimant`, `checkable`, `priority`, `notes` and `warnings`. `claim_type` routes the claim to a verification method later.
 
+A readable `claim_list.md` is written next to it, with each claim, its quote, type, claimant and time, then the rejected claims and errors.
+
 ## Model
 
-Default `claude-opus-5-5` through the Anthropic SDK, with structured outputs and the server-side refusal fallback enabled. Set `CLAIMS_BASE_URL` and `CLAIMS_MODEL` for any OpenAI-compatible server, such as a self-hosted Mistral.
+Default `claude-opus-5-5` through the Anthropic SDK, with structured outputs and the server-side refusal fallback enabled. Set `CLAIMS_BASE_URL` and `CLAIMS_MODEL` (and `CLAIMS_API_KEY` if needed) for any OpenAI-compatible server: Gemini, OpenAI, Mistral, OpenRouter, or Ollama on your own machine. `.env.example` has a preset for each. `CLAIMS_TIMEOUT_S` (default 180) sets how long to wait for each call, and `CLAIMS_REASONING_EFFORT` is passed through to OpenAI-compatible servers; slow local models usually need both.
 
-## Tests
+## Development
 
 ```bash
-pytest
+git clone https://github.com/wani-ham/youtube-shorts-to-claims.git && cd youtube-shorts-to-claims
+uv sync --extra dev --extra video
+uv run pytest
 ```
+
+To release: raise `__version__` in `vigie_claims/__init__.py`, then `uv build` and `uv publish`.
 
 Tests run on a real record (`tests/samples/fox_canon_law.*`) with a fake model, so they need no API key.

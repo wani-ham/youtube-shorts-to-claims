@@ -106,8 +106,9 @@ Rules:
 - quote: copy, character for character, the shortest contiguous span of ONE target unit \
 that supports the claim. Never paraphrase, translate or join spans in the quote.
 - unit_ids: the target unit(s) the claim comes from. Use only ids from the record.
-- claimant: who makes the claim in the video. For narration or a post caption, the \
-uploader or ad sponsor. For speech by someone the text does not name, write \
+- claimant: who makes the claim in the video. For narration, a headline or a post \
+caption, the uploader or ad sponsor, as named in the context: never a party, group or \
+outlet you infer from the content. For speech by someone the text does not name, write \
 "unidentified speaker". Name a speaker only if the record's text names them; never \
 identify a person from appearance or from the visual descriptions.
 - A sentence reporting what someone said ("X tried to equate A with B") gives a \

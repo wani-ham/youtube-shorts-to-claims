@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .env
 claims.json
+store/
+claim_list.md
+dist/

@@ -10,6 +10,7 @@ T = TypeVar("T", bound=BaseModel)
 
 DEFAULT_MODEL = "claude-opus-5-5"
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+DEFAULT_TIMEOUT_S = 180.0
 
 
 class ExtractionError(Exception):
@@ -92,12 +93,21 @@ def _parse_json(text: str, schema: type[T]) -> T:
 class OpenAICompatibleLLM:
     """Any OpenAI-compatible server (Mistral, Ollama, OpenRouter, Gemini...)."""
 
-    def __init__(self, model: str, base_url: str, api_key: str | None, timeout_s: float = 180.0):
+    def __init__(
+        self,
+        model: str,
+        base_url: str,
+        api_key: str | None,
+        timeout_s: float = 180.0,
+        reasoning_effort: str | None = None,
+    ):
         import openai
 
         self.model = model
+        self.reasoning_effort = reasoning_effort
         self._openai = openai
         self._client = openai.OpenAI(
+            # Local servers such as Ollama need a value here but ignore it.
             base_url=base_url, api_key=api_key or "not-needed", timeout=timeout_s, max_retries=1
         )
 
@@ -112,6 +122,8 @@ class OpenAICompatibleLLM:
                 {"role": "user", "content": user},
             ],
         }
+        if self.reasoning_effort:
+            request["reasoning_effort"] = self.reasoning_effort
         use_json_mode = True
         for attempt in range(2):  # smaller models occasionally return malformed JSON
             try:
@@ -129,6 +141,10 @@ class OpenAICompatibleLLM:
                 raise ExtractionError("llm_rate_limited", "The rate limit was hit.") from exc
             except openai.APIStatusError as exc:
                 raise ExtractionError("llm_api_error", f"API error: {exc.message}") from exc
+            except openai.APITimeoutError as exc:
+                raise ExtractionError(
+                    "llm_timeout", "The model timed out. Raise CLAIMS_TIMEOUT_S."
+                ) from exc
             except openai.APIConnectionError as exc:
                 raise ExtractionError("llm_connection_failed", "Could not reach the endpoint.") from exc
 
@@ -142,12 +158,34 @@ class OpenAICompatibleLLM:
         raise ExtractionError("llm_invalid_output", "The model did not return valid JSON.")
 
 
+def _timeout_from_env() -> float:
+    value = os.environ.get("CLAIMS_TIMEOUT_S", "").strip()
+    if not value:
+        return DEFAULT_TIMEOUT_S
+    if not value.isdigit() or int(value) < 1:
+        raise ExtractionError("llm_bad_config", "CLAIMS_TIMEOUT_S must be a positive number.")
+    return float(value)
+
+
 def llm_from_env() -> StructuredLLM:
     """CLAIMS_BASE_URL selects an OpenAI-compatible server; otherwise Claude is used."""
     model = os.environ.get("CLAIMS_MODEL", "").strip()
     base_url = os.environ.get("CLAIMS_BASE_URL", "").strip()
+    timeout_s = _timeout_from_env()
     if base_url:
         if not model:
             raise ExtractionError("llm_bad_config", "Set CLAIMS_MODEL when CLAIMS_BASE_URL is set.")
-        return OpenAICompatibleLLM(model, base_url, os.environ.get("CLAIMS_API_KEY", "").strip())
-    return ClaudeLLM(model or DEFAULT_MODEL)
+        return OpenAICompatibleLLM(
+            model,
+            base_url,
+            os.environ.get("CLAIMS_API_KEY", "").strip(),
+            timeout_s=timeout_s,
+            reasoning_effort=os.environ.get("CLAIMS_REASONING_EFFORT", "").strip() or None,
+        )
+    if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
+        raise ExtractionError(
+            "llm_not_configured",
+            "No model is set up. Set ANTHROPIC_API_KEY, or CLAIMS_BASE_URL and CLAIMS_MODEL "
+            "(see .env.example), or run with --units-only.",
+        )
+    return ClaudeLLM(model or DEFAULT_MODEL, timeout_s=timeout_s)
