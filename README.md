@@ -1,4 +1,4 @@
-# vigie-claims: Extract Claims from Youtube Shorts
+# vigie-claims-extract: Extract Claims from Youtube Shorts
 
 Extract checkable claims from a [video-to-context](https://github.com/wani-ham/youtube-shorts-to-text-context) record (`record.json` or `record.md`). Part of Vigie's fact-checking pipeline: this step finds claims; it never decides whether they are true.
 
@@ -7,15 +7,15 @@ Extract checkable claims from a [video-to-context](https://github.com/wani-ham/y
 You need Python 3.12–3.14. [uv](https://docs.astral.sh/uv/) is the easiest way:
 
 ```bash
-uv tool install --python 3.12 vigie-claims            # claims from record files
-uv tool install --python 3.12 "vigie-claims[video]"   # also from YouTube links (needs ffmpeg)
+uv tool install --python 3.12 vigie-claims-extract            # claims from record files
+uv tool install --python 3.12 "vigie-claims-extract[video]"   # also from YouTube links (needs ffmpeg)
 ```
 
 Or with pip, inside a Python 3.12+ environment:
 
 ```bash
-pip install vigie-claims
-pip install "vigie-claims[video]"
+pip install vigie-claims-extract
+pip install "vigie-claims-extract[video]"
 ```
 
 The `video` extra brings in [video-to-context](https://github.com/wani-ham/youtube-shorts-to-text-context), which needs **ffmpeg** (`brew install ffmpeg` on macOS) and about 5 GB of disk for Whisper and the video tools.
@@ -25,26 +25,26 @@ The `video` extra brings in [video-to-context](https://github.com/wani-ham/youtu
 Download the settings template and pick one option in it: Claude, Gemini, OpenAI, Mistral, OpenRouter, or Ollama on your own machine.
 
 ```bash
-mkdir -p ~/.vigie-claims
-curl -o ~/.vigie-claims/.env https://raw.githubusercontent.com/wani-ham/youtube-shorts-to-claims/main/.env.example
+mkdir -p ~/.vigie-claims-extract
+curl -o ~/.vigie-claims-extract/.env https://raw.githubusercontent.com/wani-ham/youtube-shorts-to-claims/main/.env.example
 ```
 
-Settings are read from `./.env` first, then `~/.vigie-claims/.env`. Real environment variables always win.
+Settings are read from `./.env` first, then `~/.vigie-claims-extract/.env`. Real environment variables always win.
 
 ## Usage
 
 ```bash
 # A YouTube video or Short (with the video extra)
-vigie-claims "https://www.youtube.com/shorts/VIDEO_ID"
+vigie-claims-extract "https://www.youtube.com/shorts/VIDEO_ID"
 
 # A record you already have from video-to-context
-vigie-claims store/<media_id>/record.json
+vigie-claims-extract store/<media_id>/record.json
 
 # Segmentation only, no model call
-vigie-claims record.md --units-only
+vigie-claims-extract record.md --units-only
 
 # Keep records somewhere else, or process a link again
-vigie-claims "https://youtu.be/VIDEO_ID" --store records --force
+vigie-claims-extract "https://youtu.be/VIDEO_ID" --store records --force
 ```
 
 From a link, the video record is saved in `store/<media_id>/` and reused next time. `claims.json` and `claim_list.md` are written next to the record. Vision settings (`VISION_*`) for the video step are read from `./.env` or `~/.video-to-context/.env`, as in video-to-context itself. Model settings are checked before any download starts.
@@ -82,6 +82,6 @@ uv sync --extra dev --extra video
 uv run pytest
 ```
 
-To release: raise `__version__` in `vigie_claims/__init__.py`, then `uv build` and `uv publish`.
+To release: raise `__version__` in `vigie_claims_extract/__init__.py`, then `uv build` and `uv publish`.
 
 Tests run on a real record (`tests/samples/fox_canon_law.*`) with a fake model, so they need no API key.

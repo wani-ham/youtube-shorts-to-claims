@@ -1,4 +1,4 @@
-"""Command line: vigie-claims (record.json | record.md | YouTube link) [-o claims.json]."""
+"""Command line: vigie-claims-extract (record.json | record.md | YouTube link) [-o claims.json]."""
 
 import argparse
 import sys
@@ -10,11 +10,11 @@ from .report import LIST_NAME, claim_list
 from .video import is_link, record_from_url
 
 
-SETTINGS_DIR = Path.home() / ".vigie-claims"
+SETTINGS_DIR = Path.home() / ".vigie-claims-extract"
 
 
 def load_settings() -> None:
-    """Read ./.env, then ~/.vigie-claims/.env. Real environment variables always win."""
+    """Read ./.env, then ~/.vigie-claims-extract/.env. Real environment variables always win."""
     from dotenv import load_dotenv
 
     load_dotenv(Path.cwd() / ".env")
@@ -23,7 +23,7 @@ def load_settings() -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="vigie-claims",
+        prog="vigie-claims-extract",
         description="Extract checkable claims from a video-to-context record (JSON or MD), "
                     "or from a YouTube link, which is turned into a record first.",
     )

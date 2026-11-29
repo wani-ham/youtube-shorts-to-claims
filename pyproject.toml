@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "vigie-claims"
+name = "vigie-claims-extract"
 dynamic = ["version"]
 description = "Extract checkable claims from short videos and video-to-context records, for fact-checking."
 readme = "README.md"
@@ -40,7 +40,7 @@ dev = ["pytest>=9,<10"]
 video = ["video-to-context>=0.5.1,<0.6"]
 
 [project.scripts]
-vigie-claims = "vigie_claims.cli:main"
+vigie-claims-extract = "vigie_claims_extract.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/wani-ham/youtube-shorts-to-claims"
@@ -48,13 +48,13 @@ Repository = "https://github.com/wani-ham/youtube-shorts-to-claims"
 Issues = "https://github.com/wani-ham/youtube-shorts-to-claims/issues"
 
 [tool.hatch.version]
-path = "vigie_claims/__init__.py"
+path = "vigie_claims_extract/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["vigie_claims"]
+packages = ["vigie_claims_extract"]
 
 [tool.hatch.build.targets.sdist]
-include = ["vigie_claims", "tests/*.py", "tests/samples", "README.md", "LICENSE", "NOTICE", ".env.example"]
+include = ["vigie_claims_extract", "tests/*.py", "tests/samples", "README.md", "LICENSE", "NOTICE", ".env.example"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

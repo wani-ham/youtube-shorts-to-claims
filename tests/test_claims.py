@@ -2,15 +2,15 @@ from pathlib import Path
 
 import pytest
 
-from vigie_claims.extract import extract
-from vigie_claims.llm import ExtractionError
-from vigie_claims.load import load_record
-from vigie_claims.models import Entity, UnitLabel
-from vigie_claims.prompts import (
+from vigie_claims_extract.extract import extract
+from vigie_claims_extract.llm import ExtractionError
+from vigie_claims_extract.load import load_record
+from vigie_claims_extract.models import Entity, UnitLabel
+from vigie_claims_extract.prompts import (
     DecompositionResult, DraftClaim, ImplicitDraft, ImplicitResult, SelectionResult,
 )
-from vigie_claims.segment import caption_lead, segment, split_sentences
-from vigie_claims.validate import check_explicit, check_implicit, find_quote
+from vigie_claims_extract.segment import caption_lead, segment, split_sentences
+from vigie_claims_extract.validate import check_explicit, check_implicit, find_quote
 
 SAMPLES = Path(__file__).parent / "samples"
 JSON = SAMPLES / "fox_canon_law.json"
@@ -224,14 +224,14 @@ def test_max_claims_limit():
 # --- duplicates and claimants ----------------------------------------------------
 
 def _claim(text_en, *names, unit="a1", quote="q"):
-    from vigie_claims.models import Claim
+    from vigie_claims_extract.models import Claim
     return Claim(claim_id="", text=text_en, text_en=text_en, quote=quote, unit_ids=[unit],
                  source="audio", claim_type="statement_attribution", claimant="speaker",
                  entities=[Entity(name=n, type="person") for n in names])
 
 
 def test_similar_claims_about_different_people_are_not_merged():
-    from vigie_claims.validate import merge_duplicates
+    from vigie_claims_extract.validate import merge_duplicates
     rogers = _claim("Mike Rogers wants a billionaire to make a second billion.", "Mike Rogers",
                     quote="That's what Mike Rogers wants.")
     trump = _claim("Donald Trump wants a billionaire to make a second billion.", "Donald Trump",
@@ -243,14 +243,14 @@ def test_similar_claims_about_different_people_are_not_merged():
 
 
 def test_similar_claims_with_different_numbers_are_not_merged():
-    from vigie_claims.validate import merge_duplicates
+    from vigie_claims_extract.validate import merge_duplicates
     kept = merge_duplicates([_claim("Coffee cuts heart disease risk by 50%."),
                              _claim("Coffee cuts heart disease risk by 30%.", unit="a2")])
     assert len(kept) == 2
 
 
 def test_more_specific_wording_of_the_same_claim_is_still_merged():
-    from vigie_claims.validate import merge_duplicates
+    from vigie_claims_extract.validate import merge_duplicates
     kept = merge_duplicates([_claim("A study proved coffee halves heart disease risk."),
                              _claim("A Harvard study proved coffee halves heart disease risk.",
                                     "Harvard", unit="p1")])

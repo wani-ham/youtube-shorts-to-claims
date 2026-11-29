@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from vigie_claims import cli, video
-from vigie_claims.llm import ExtractionError, llm_from_env
+from vigie_claims_extract import cli, video
+from vigie_claims_extract.llm import ExtractionError, llm_from_env
 
 SAMPLE = Path(__file__).parent / "samples" / "fox_canon_law.json"
 
@@ -62,8 +62,8 @@ def test_claim_list_is_written_next_to_claims_json(tmp_path):
 
 
 def test_claim_list_shows_each_claim():
-    from vigie_claims.models import Claim, ClaimSet
-    from vigie_claims.report import claim_list
+    from vigie_claims_extract.models import Claim, ClaimSet
+    from vigie_claims_extract.report import claim_list
 
     claim = Claim(claim_id="c1", text="Le café réduit le risque.", text_en="Coffee cuts the risk.",
                   language="fr", quote="Le café réduit le risque.", unit_ids=["a1"],

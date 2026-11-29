@@ -2169,7 +2169,7 @@ wheels = [
 ]
 
 [[package]]
-name = "vigie-claims"
+name = "vigie-claims-extract"
 source = { editable = "." }
 dependencies = [
     { name = "anthropic" },
