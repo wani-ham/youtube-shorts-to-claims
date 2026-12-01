@@ -37,7 +37,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=9,<10"]
 # Lets the CLI take a YouTube link. Large: brings in Whisper and the video tools.
-video = ["video-to-context>=0.5.1,<0.6"]
+video = ["video-to-context>=0.6.0,<0.7"]
 
 [project.scripts]
 vigie-claims-extract = "vigie_claims_extract.cli:main"

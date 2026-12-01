@@ -2145,7 +2145,7 @@ wheels = [
 
 [[package]]
 name = "video-to-context"
-version = "0.5.3"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anthropic" },
@@ -2163,9 +2163,9 @@ dependencies = [
     { name = "torch" },
     { name = "yt-dlp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a4/57/64c089c01392af9df1d76878906a9205b3c51c45f5f8339da471c6ebec3c/video_to_context-0.5.3.tar.gz", hash = "sha256:af63aa7cc1ed7e0c3d2e67bed6a3570d6b5b5ddba580c9b62e4aab43e89ec115", size = 46502, upload-time = "2026-11-22T21:41:59.02Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/99/9e/ebc939b29c32aad85a9e6836d05e61767c4c34e748ec639b03a08bb75a91/video_to_context-0.6.0.tar.gz", hash = "sha256:c5cb0cc016788cdd9bd2444039f1839a4ab3c7aa0c32bc56de9a6651b5578da0", size = 48111, upload-time = "2026-12-01T17:22:06.03Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a0/67/8efb9b308535fba7bd9b69ce32468223e44324af84ff8f281b5a18df58e0/video_to_context-0.5.3-py3-none-any.whl", hash = "sha256:7ab1ea1139f4b2a3a23c86312bdc3e69531a6fdf004fad43f6d8e165139708b5", size = 44207, upload-time = "2026-11-22T21:41:57.839Z" },
+    { url = "https://files.pythonhosted.org/packages/50/cd/f9c1a9d8b16bcb7d269656313b31140c032e87984956b810c18e97230dff/video_to_context-0.6.0-py3-none-any.whl", hash = "sha256:12a64734babab33ee1d83c7ff9170ef4374619d63fdf3c17e68d0f077452dc05", size = 44738, upload-time = "2026-12-01T17:22:04.199Z" },
 ]
 
 [[package]]
@@ -2195,7 +2195,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9,<10" },
     { name = "python-dotenv", specifier = ">=1.2,<2" },
     { name = "rapidfuzz", specifier = ">=3.14,<4" },
-    { name = "video-to-context", marker = "extra == 'video'", specifier = ">=0.5.1,<0.6" },
+    { name = "video-to-context", marker = "extra == 'video'", specifier = ">=0.6.0,<0.7" },
 ]
 provides-extras = ["dev", "video"]
 
