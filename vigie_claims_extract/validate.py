@@ -229,7 +229,9 @@ def merge_duplicates(claims: list[Claim]) -> list[Claim]:
     return kept
 
 
-def finalise(claims: list[Claim], max_claims: int) -> tuple[list[Claim], list[RejectedClaim]]:
+def finalise(
+    claims: list[Claim], max_claims: int, media_id: str | None = None
+) -> tuple[list[Claim], list[RejectedClaim]]:
     claims = merge_duplicates(claims)
     for claim in claims:
         claim.priority = score(claim)
@@ -238,6 +240,7 @@ def finalise(claims: list[Claim], max_claims: int) -> tuple[list[Claim], list[Re
     kept.sort(key=lambda c: (c.start if c.start is not None else 1e9, not c.explicit))
     for number, claim in enumerate(kept, start=1):
         claim.claim_id = f"c{number}"
+        claim.claim_uid = f"{media_id or 'unknown'}#{claim.claim_id}"
     rejected = [RejectedClaim(text=c.text_en, unit_ids=c.unit_ids,
                               reason=f"over the limit of {max_claims} claims") for c in overflow]
     return kept, rejected

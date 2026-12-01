@@ -265,3 +265,64 @@ def test_headline_claimant_is_the_publisher():
     claims, _ = check_explicit([draft], units, record.header, [])
     assert claims[0].claimant == record.header.uploader
     assert "model said" in claims[0].notes
+
+
+# --- source IDs for linking claim sets across videos ------------------------------
+
+JSON_IDS = SAMPLES / "fox_canon_law_ids.json"
+MD_IDS = SAMPLES / "fox_canon_law_ids.md"
+TEST_IDS = {
+    "video_id": "VIDEO_ID_TEST",
+    "channel_id": "UC_TEST_CHANNEL",
+    "channel_url": "https://www.youtube.com/channel/UC_TEST_CHANNEL",
+}
+
+
+@pytest.mark.parametrize("path", [JSON_IDS, MD_IDS])
+def test_ids_load_and_reach_the_claim_set(path):
+    record = load_record(path)
+    for key, value in TEST_IDS.items():
+        assert getattr(record.header, key) == value
+    result = extract(record, FakeLLM(fake_answers()))
+    for key, value in TEST_IDS.items():
+        assert getattr(result.source, key) == value
+    assert result.source.uploader == "Fox News"
+    assert result.source.url == "https://www.youtube.com/shorts/F3Ap9I1BWPY"
+    assert result.source.published == "2026-08-25"
+    assert result.source.advertiser_id is None
+
+
+@pytest.mark.parametrize("path", [JSON, MD])
+def test_records_without_ids_still_work(path):
+    result = extract(load_record(path), FakeLLM(fake_answers()))
+    assert result.claims and result.errors == []
+    assert result.source.channel_id is None and result.source.video_id is None
+    assert result.source.uploader == "Fox News"
+    assert result.media_id and result.source_url  # Top-level fields are kept.
+
+
+@pytest.mark.parametrize("path", [JSON, MD_IDS])
+def test_claim_uid_is_media_id_and_claim_id(path):
+    result = extract(load_record(path), FakeLLM(fake_answers()))
+    assert result.media_id.startswith("sha256:")
+    assert result.claims
+    for claim in result.claims:
+        assert claim.claim_uid == f"{result.media_id}#{claim.claim_id}"
+
+
+def test_missing_media_id_gives_unknown_uid_and_one_error():
+    record = load_record(JSON)
+    record.header.media_id = None
+    result = extract(record, FakeLLM(fake_answers()))
+    assert [c.claim_uid for c in result.claims] == ["unknown#c1", "unknown#c2", "unknown#c3"]
+    assert len(result.errors) == 1 and "linked across videos" in result.errors[0]
+
+
+@pytest.mark.parametrize("path", [JSON_IDS, MD_IDS])
+def test_ids_are_not_sent_to_the_model(path):
+    llm = FakeLLM(fake_answers())
+    extract(load_record(path), llm)
+    sent = "\n".join(user for _, user in llm.calls)
+    for value in TEST_IDS.values():
+        assert value not in sent
+    assert "UC_TEST" not in sent

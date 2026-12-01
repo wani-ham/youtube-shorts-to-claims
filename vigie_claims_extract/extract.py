@@ -5,7 +5,7 @@ from pathlib import Path
 from . import __version__
 from .llm import ExtractionError, StructuredLLM
 from .load import load_record
-from .models import ClaimSet, LoadedRecord, UnitLabel
+from .models import ClaimSet, LoadedRecord, SourceRef, UnitLabel
 from .prompts import (
     DECOMPOSE_SYSTEM, IMPLICIT_SYSTEM, SELECT_SYSTEM, DecompositionResult, ImplicitResult,
     SelectionResult, decompose_user, record_block,
@@ -33,7 +33,8 @@ def extract(
     branding = list(dict.fromkeys(branding_of(record)))
     result = ClaimSet(
         extractor_version=__version__, media_id=record.header.media_id,
-        source_url=record.header.source_url, input_format=record.input_format,
+        source_url=record.header.source_url, source=SourceRef.from_header(record.header),
+        input_format=record.input_format,
         model=llm.model if llm else None, units=units, dropped_text=dropped,
     )
     if llm is None or not units:
@@ -77,7 +78,9 @@ def extract(
         except ExtractionError as exc:
             result.errors.append(f"implicit: {exc.code}: {exc.message}")
 
-    result.claims, overflow = finalise(claims, max_claims)
+    result.claims, overflow = finalise(claims, max_claims, record.header.media_id)
+    if result.claims and not record.header.media_id:
+        result.errors.append("record has no media_id: claims can't be linked across videos")
     result.rejected = rejected + overflow
     return result
 

@@ -27,8 +27,12 @@ class RecordHeader(BaseModel):
     source_url: str | None = None
     platform: str | None = None
     uploader: str | None = None
+    video_id: str | None = None
+    channel_id: str | None = None
+    channel_url: str | None = None
     sponsor: str | None = None
     ad_id: str | None = None
+    advertiser_id: str | None = None
     published: str | None = None
     spoken_language: str | None = None
     post_caption: str | None = None
@@ -36,6 +40,30 @@ class RecordHeader(BaseModel):
     footage_type: str | None = None
     source_footage: str | None = None
     editing_techniques: list[str] = Field(default_factory=list)
+
+
+class SourceRef(BaseModel):
+    """Which video, channel and advertiser a claim set came from, by stable IDs."""
+
+    platform: str | None = None
+    url: str | None = None
+    video_id: str | None = None
+    channel_id: str | None = None
+    channel_url: str | None = None
+    uploader: str | None = None
+    advertiser_id: str | None = None
+    ad_id: str | None = None
+    sponsor: str | None = None
+    published: str | None = None
+
+    @classmethod
+    def from_header(cls, header: RecordHeader) -> "SourceRef":
+        return cls(
+            platform=header.platform, url=header.source_url, video_id=header.video_id,
+            channel_id=header.channel_id, channel_url=header.channel_url,
+            uploader=header.uploader, advertiser_id=header.advertiser_id, ad_id=header.ad_id,
+            sponsor=header.sponsor, published=header.published,
+        )
 
 
 class LoadedRecord(BaseModel):
@@ -86,6 +114,8 @@ class Entity(BaseModel):
 
 class Claim(BaseModel):
     claim_id: str
+    # Unique across videos: "{media_id}#{claim_id}", or "unknown#c1" without a media_id.
+    claim_uid: str = ""
     text: str = Field(description="Standalone claim in the source language")
     text_en: str = Field(description="Canonical English form for search and matching")
     language: str | None = None
@@ -123,6 +153,7 @@ class ClaimSet(BaseModel):
     extractor_version: str
     media_id: str | None = None
     source_url: str | None = None
+    source: SourceRef = Field(default_factory=SourceRef)
     input_format: str
     model: str | None = None
     units: list[Unit]

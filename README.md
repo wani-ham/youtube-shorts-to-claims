@@ -146,6 +146,9 @@ A failed LLM step is recorded in `errors` and the rest of the result is kept.
 
 `units` (what can be quoted), `dropped_text` (what was set aside and why), `unit_labels`, `claims`, `rejected` (with reasons) and `errors`. Each claim has `text`, `text_en`, `quote`, `unit_ids`, `source`, `start`/`end`, `explicit`, `claim_type`, `entities`, `claimant`, `checkable`, `priority`, `notes` and `warnings`. `claim_type` routes the claim to a verification method later.
 
+- `source`: where the video came from, by stable IDs for linking claim sets: `platform`, `url`, `video_id`, `channel_id`, `channel_url`, `uploader`, `advertiser_id`, `ad_id`, `sponsor` and `published`. Fields the record doesn't have are `null`, as in records made before video-to-context added them.
+- `claim_uid`: on each claim, an ID unique across videos, `{media_id}#{claim_id}` (for example `sha256:0c78…#c1`).
+
 A readable `claim_list.md` is written next to it, with each claim, its quote, type, claimant and time, then the rejected claims and errors.
 
 

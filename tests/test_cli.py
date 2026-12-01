@@ -75,3 +75,12 @@ def test_claim_list_shows_each_claim():
     assert "**Original (fr):** Le café réduit le risque." in text
     assert "audio, 00:03–00:07 (units a1)" in text
     assert "⚠️ entity not found in record: Harvard" in text
+
+
+def test_units_only_writes_source_ids(tmp_path):
+    sample = SAMPLE.with_name("fox_canon_law_ids.json")
+    out = tmp_path / "claims.json"
+    assert cli.main([str(sample), "--units-only", "-o", str(out)]) == 0
+    source = json.loads(out.read_text())["source"]
+    assert source["channel_id"] == "UC_TEST_CHANNEL"
+    assert source["video_id"] == "VIDEO_ID_TEST"
